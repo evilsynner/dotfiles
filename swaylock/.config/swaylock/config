@@ -1,0 +1,43 @@
+# swaylock — Vague theme (colours are RRGGBB[AA], no #)
+image=~/.config/sway/hellenic.jpg
+scaling=fill
+indicator-radius=90
+indicator-thickness=8
+show-failed-attempts
+ignore-empty-password
+
+font=FiraCode Nerd Font Propo
+font-size=20
+
+# Ring around the password indicator
+ring-color=252530
+ring-clear-color=f3be7c
+ring-ver-color=aeaed1
+ring-wrong-color=d8647e
+ring-caps-lock-color=f3be7c
+
+# Inside of the indicator
+inside-color=141415cc
+inside-clear-color=141415cc
+inside-ver-color=141415cc
+inside-wrong-color=141415cc
+inside-caps-lock-color=141415cc
+
+# Text in the middle
+text-color=cdcdcd
+text-clear-color=f3be7c
+text-ver-color=aeaed1
+text-wrong-color=d8647e
+text-caps-lock-color=f3be7c
+
+# Highlight on each key press / backspace
+key-hl-color=aeaed1
+bs-hl-color=d8647e
+caps-lock-key-hl-color=f3be7c
+
+line-color=00000000
+line-clear-color=00000000
+line-ver-color=00000000
+line-wrong-color=00000000
+line-caps-lock-color=00000000
+separator-color=00000000

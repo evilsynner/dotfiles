@@ -1,0 +1,15 @@
+# lazygit — Vague theme
+gui:
+  theme:
+    activeBorderColor: ["#aeaed1", bold]
+    inactiveBorderColor: ["#606079"]
+    searchingActiveBorderColor: ["#f3be7c", bold]
+    optionsTextColor: ["#6e94b2"]
+    selectedLineBgColor: ["#252530"]
+    inactiveViewSelectedLineBgColor: ["#1c1c24"]
+    cherryPickedCommitFgColor: ["#7e98e8"]
+    cherryPickedCommitBgColor: ["#333738"]
+    markedBaseCommitFgColor: ["#f3be7c"]
+    markedBaseCommitBgColor: ["#333738"]
+    unstagedChangesColor: ["#d8647e"]
+    defaultFgColor: ["#cdcdcd"]

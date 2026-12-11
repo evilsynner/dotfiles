@@ -4,8 +4,9 @@ return {
     lazy = false,    -- Load immediately on startup
     priority = 1000, -- Load before all other start plugins
     opts = {
-      -- Optional configuration goes here, for example:
-      -- transparent = false,
+      -- No background of its own, so kitty's frosted glass shows
+      -- through Neovim too. Set to false for a solid background.
+      transparent = true,
       -- on_highlights = function(hl, colors)
       --   hl.Comment = { fg = colors.comment, italic = true }
       -- end,

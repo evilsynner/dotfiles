@@ -1,0 +1,218 @@
+# devices
+
+input * {
+      dwt enabled
+      tap enabled
+      natural_scroll enabled
+      middle_emulation enabled
+      repeat_rate 60
+      repeat_delay 350
+      # uncomment below to add other input sources
+      # xkb_layout "us,hu"
+      # xkb_variant ",101_qwerty_dot_nodead"
+      # xkb_options "grp:alt_space_toggle"
+}
+
+# constants
+
+set $mod Mod4
+set $menu wofi --show run | xargs swaymsg exec --
+set $browser firefox-wayland
+set $terminal kitty
+set $screenshot grim ~/Downloads/scrn-$(date +"%Y-%m-%d-%H-%M-%S").png
+set $screenclip slurp | grim -g - ~/Downloads/scrn-$(date +"%Y-%m-%d-%H-%M-%S").png
+
+# shortcuts
+
+bindsym $mod+Up focus up
+bindsym $mod+Down focus down
+bindsym $mod+Left focus left
+bindsym $mod+Right focus right
+
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Right move right
+
+bindsym --no-repeat $mod+1 workspace number 1; exec "echo 1 > /tmp/sov"
+bindsym --no-repeat $mod+2 workspace number 2; exec "echo 1 > /tmp/sov"
+bindsym --no-repeat $mod+3 workspace number 3; exec "echo 1 > /tmp/sov"
+bindsym --no-repeat $mod+4 workspace number 4; exec "echo 1 > /tmp/sov"
+bindsym --no-repeat $mod+5 workspace number 5; exec "echo 1 > /tmp/sov"
+bindsym --no-repeat $mod+6 workspace number 6; exec "echo 1 > /tmp/sov"
+bindsym --no-repeat $mod+7 workspace number 7; exec "echo 1 > /tmp/sov"
+bindsym --no-repeat $mod+8 workspace number 8; exec "echo 1 > /tmp/sov"
+bindsym --no-repeat $mod+9 workspace number 9; exec "echo 1 > /tmp/sov"
+bindsym --no-repeat $mod+0 workspace number 10; exec "echo 1 > /tmp/sov"
+
+bindsym --no-repeat $mod+Ctrl+1 workspace number 11; exec "echo 1 > /tmp/sov"
+bindsym --no-repeat $mod+Ctrl+2 workspace number 12; exec "echo 1 > /tmp/sov"
+bindsym --no-repeat $mod+Ctrl+3 workspace number 13; exec "echo 1 > /tmp/sov"
+bindsym --no-repeat $mod+Ctrl+4 workspace number 14; exec "echo 1 > /tmp/sov"
+bindsym --no-repeat $mod+Ctrl+5 workspace number 15; exec "echo 1 > /tmp/sov"
+bindsym --no-repeat $mod+Ctrl+6 workspace number 16; exec "echo 1 > /tmp/sov"
+bindsym --no-repeat $mod+Ctrl+7 workspace number 17; exec "echo 1 > /tmp/sov"
+bindsym --no-repeat $mod+Ctrl+8 workspace number 18; exec "echo 1 > /tmp/sov"
+bindsym --no-repeat $mod+Ctrl+9 workspace number 19; exec "echo 1 > /tmp/sov"
+bindsym --no-repeat $mod+Ctrl+0 workspace number 20; exec "echo 1 > /tmp/sov"
+
+bindsym --release $mod+1 exec "echo 0 > /tmp/sov"
+bindsym --release $mod+2 exec "echo 0 > /tmp/sov"
+bindsym --release $mod+3 exec "echo 0 > /tmp/sov"
+bindsym --release $mod+4 exec "echo 0 > /tmp/sov"
+bindsym --release $mod+5 exec "echo 0 > /tmp/sov"
+bindsym --release $mod+6 exec "echo 0 > /tmp/sov"
+bindsym --release $mod+7 exec "echo 0 > /tmp/sov"
+bindsym --release $mod+8 exec "echo 0 > /tmp/sov"
+bindsym --release $mod+9 exec "echo 0 > /tmp/sov"
+bindsym --release $mod+0 exec "echo 0 > /tmp/sov"
+
+bindsym --release $mod+Ctrl+1 exec "echo 0 > /tmp/sov"
+bindsym --release $mod+Ctrl+2 exec "echo 0 > /tmp/sov"
+bindsym --release $mod+Ctrl+3 exec "echo 0 > /tmp/sov"
+bindsym --release $mod+Ctrl+4 exec "echo 0 > /tmp/sov"
+bindsym --release $mod+Ctrl+5 exec "echo 0 > /tmp/sov"
+bindsym --release $mod+Ctrl+6 exec "echo 0 > /tmp/sov"
+bindsym --release $mod+Ctrl+7 exec "echo 0 > /tmp/sov"
+bindsym --release $mod+Ctrl+8 exec "echo 0 > /tmp/sov"
+bindsym --release $mod+Ctrl+9 exec "echo 0 > /tmp/sov"
+bindsym --release $mod+Ctrl+0 exec "echo 0 > /tmp/sov"
+
+bindsym $mod+Shift+1 move container to workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5
+bindsym $mod+Shift+6 move container to workspace number 6
+bindsym $mod+Shift+7 move container to workspace number 7
+bindsym $mod+Shift+8 move container to workspace number 8
+bindsym $mod+Shift+9 move container to workspace number 9
+bindsym $mod+Shift+0 move container to workspace number 10
+
+bindsym $mod+b splith
+bindsym $mod+v splitv
+bindsym $mod+f fullscreen
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+a focus parent
+bindsym $mod+r mode "resize"
+
+mode "resize" {
+    bindsym Left resize shrink width 10px
+    bindsym Up resize grow height 10px
+    bindsym Down resize shrink height 10px
+    bindsym Right resize grow width 10px
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+q kill
+bindsym $mod+d exec $menu
+bindsym $mod+l exec ~/.config/sway/lock.sh
+bindsym $mod+Space exec $menu
+bindsym $mod+Return exec $terminal
+bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
+bindsym $mod+Shift+Return exec $browser
+
+bindsym XF86MonBrightnessDown exec brightnessctl set 5%- | sed -En 's/.*\(([0-9]+)%\).*/\1/p' > /tmp/wob
+bindsym XF86MonBrightnessUp exec brightnessctl set +5% | sed -En 's/.*\(([0-9]+)%\).*/\1/p' > /tmp/wob
+
+bindsym XF86AudioMute exec pactl set-sink-mute @DEFAULT_SINK@ toggle
+bindsym XF86AudioRaiseVolume exec pactl set-sink-volume @DEFAULT_SINK@ +5% && pamixer --get-volume > /tmp/wob
+bindsym XF86AudioLowerVolume exec pactl set-sink-volume @DEFAULT_SINK@ -5% && pamixer --get-volume > /tmp/wob
+
+bindsym $mod+XF86AudioPlay exec "echo 1 > /tmp/vmp"
+bindsym $mod+XF86AudioNext exec "echo 2 > /tmp/vmp"
+bindsym $mod+XF86AudioPrev exec "echo 3 > /tmp/vmp"
+
+bindsym --no-repeat $mod+Print exec $screenshot
+bindsym --no-repeat $mod+Shift+Print exec $screenclip
+bindsym --no-repeat $mod+p exec "echo 'toggle visibility' > /tmp/wcp"
+
+floating_modifier $mod normal
+
+# design
+
+seat seat0 xcursor_theme capitaine-cursors 24
+
+font pango:Terminus (TTF) Bold 12
+
+client.focused          #2F2F2F00 #556064 #80FFF9 #1F1F1F00 #00000000
+client.focused_inactive #2F3D4400 #2F3D44 #1ABC9C #45494800 #00000000 
+client.unfocused        #0F0F0F00 #2F3D44 #1ABC9C #45494800 #00000000
+client.urgent           #CB4B1600 #FDF6E3 #1ABC9C #268BD200 #00000000
+client.placeholder      #00000000 #0c0c0c #ffffff #00000000 #00000000
+
+output * bg ~/.config/sway/Defalt.jpg stretch
+
+default_border none
+default_floating_border normal
+
+gaps inner 2
+gaps outer 0
+
+for_window [app_id="foot"] border pixel 1
+for_window [app_id="iwgtk"] floating enable
+for_window [app_id="blueman-manager"] floating enable
+for_window [app_id="pavucontrol"] floating enable
+for_window [app_id="org.gnome.Nautilus"] floating enable
+for_window [app_id="wdisplays"] floating enable
+for_window [app_id="pavucontrol"] floating enable
+
+bar {
+    position bottom
+    status_command while ~/.config/sway/status.sh; do sleep 2; done
+    tray_output none
+    bindcode 272 exec "echo 'toggle visibility' > /tmp/wcp"
+    bindcode 273 exec "echo 2 > /tmp/sov"
+
+    colors {
+        height 24
+        statusline #AAAAAA
+        background #00000033
+	focused_workspace #00000033 #00000033 #FFFFFF
+	active_workspace #00000033 #00000033 #AAAAAA
+	inactive_workspace #00000033 #00000033 #999999
+	urgent_workspace #00000033 #00000033 #FF0000
+    }
+    font "Fira Code Semi-Bold" 15
+}
+
+
+# auto launch applications
+
+exec rm -f /tmp/wob && mkfifo /tmp/wob && tail -f /tmp/wob | wob
+exec rm -f /tmp/sov && mkfifo /tmp/sov && tail -f /tmp/sov | sov -v -t 200 -k 65515
+
+# exec brightnessctl set 50%v
+exec ~/.config/wcp/wcp.sh
+exec gammastep
+
+# uncomment this to automatic lock & idle
+# exec swayidle -w \
+#          timeout 120 'swaylock -f' \
+#          timeout 240 'swaymsg "output * dpms off"' resume 'swaymsg "output * dpms on"' \
+#          before-sleep 'swaylock -f'
+
+# uncomment this if you use pipewire on a non-systemd distro and want to launch it manually
+exec pipewire
+exec /usr/libexec/xdg-desktop-portal-wlr -r
+exec sleep 1 && /usr/libexec/xdg-desktop-portal -r
+
+# uncomment and edit this if you want to alter display scaling/resolution on startup
+# output eDP-1 scale 1.6
+# output eDP-1 mode 2880x1800@60Hz
+
+
+# SwayFX Effects
+corner_radius 8
+shadows enable
+shadow_blur_radius 15
+shadow_color #0000007F
+
+blur enable
+blur_xray enable
+blur_passes 2
+blur_radius 4
+
+default_dim_inactive 0.1

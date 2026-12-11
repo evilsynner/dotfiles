@@ -1,0 +1,85 @@
+/* sov workspace overview — Vague theme */
+#main {
+    border-radius: 10px;
+    background-color: #141415E6;
+}
+
+#base {
+    margin: 10px;
+}
+
+.fullscale {
+    height: 100%;
+    width: 100%;
+}
+
+.colflex {
+    display: flex;
+    flex-direction: column;
+}
+
+.rowflex {
+    display: flex;
+    flex-direction: row;
+}
+
+.workspace {
+    margin: 10px;
+    border-radius: 8px;
+    background-color: #1C1C24FF;
+    border-width: 1px;
+    border-color: #252530FF;
+}
+
+.window {
+    width: 100px;
+    height: 80px;
+    background-color: #252530FF;
+    border-radius: 8px;
+    border-width: 1px;
+    border-color: #606079FF;
+}
+
+.window_active {
+    width: 100px;
+    height: 80px;
+    background-color: #333738FF;
+    border-radius: 8px;
+    border-width: 1px;
+    border-color: #AEAED1FF;
+}
+
+.title {
+    width: 100%;
+    height: 21px;
+    margin-top: 4px;
+    margin-left: 4px;
+    margin-right: 4px;
+    margin-bottom: 2px;
+    color: #CDCDCDFF;
+    font-size: 16px;
+    font-family: "FiraCode Nerd Font Propo:style=SemiBold:size=14";
+}
+
+.content {
+    width: 100%;
+    height: 100%;
+    margin-left: 4px;
+    margin-right: 4px;
+    color: #878787FF;
+    vertical-align: top;
+    font-size: 14px;
+    font-family: "FiraCode Nerd Font Propo:style=SemiBold:size=12";
+    word-wrap: break-word;
+    line-height: 26px;
+}
+
+.number {
+    width: 20px;
+    height: 20px;
+    right: -14px;
+    top: -9px;
+    color: #F3BE7CFF;
+    font-size: 18px;
+    font-family: "FiraCode Nerd Font Propo:style=SemiBold:size=16";
+}

@@ -1,0 +1,178 @@
+// ============================================================
+// Waybar — Vague theme. Started by Sway (config.d/80-bar.conf),
+// so `swaymsg reload` (Win+Shift+c) also reloads the bar.
+// Click / scroll actions are noted next to each module.
+// ============================================================
+{
+  "layer": "top",
+  "position": "bottom",
+  "height": 32,
+  "margin-left": 6,
+  "margin-right": 6,
+  "margin-bottom": 6,
+  "spacing": 6,
+
+  "modules-left": ["sway/workspaces", "sway/mode", "sway/scratchpad"],
+  "modules-center": ["clock"],
+  "modules-right": [
+    "cpu", "memory", "disk",
+    "backlight", "pulseaudio", "network", "bluetooth",
+    "battery#bat0", "battery#bat1",
+    "sway/language", "tray", "custom/notification"
+  ],
+
+  // ── Left ──────────────────────────────────────────────────
+  // Click a number to go there; scroll to move between them.
+  "sway/workspaces": {
+    "disable-scroll": false,
+    "all-outputs": false,
+    "format": "{name}"
+  },
+  // Shows "resize" while you are in Win+r resize mode
+  "sway/mode": {
+    "format": "󰩨 {}"
+  },
+  // Windows hidden with Win+Shift+- (click shows them)
+  "sway/scratchpad": {
+    "format": "󰖲 {count}",
+    "show-empty": false,
+    "tooltip-format": "{app}: {title}",
+    "on-click": "swaymsg scratchpad show"
+  },
+
+  // ── Center ────────────────────────────────────────────────
+  // Hover for a calendar
+  "clock": {
+    "format": "{:%a %d %b  %H:%M}",
+    "tooltip-format": "<tt>{calendar}</tt>",
+    "calendar": {
+      "mode": "month",
+      "format": {
+        "months": "<span color='#aeaed1'><b>{}</b></span>",
+        "weekdays": "<span color='#606079'>{}</span>",
+        "today": "<span color='#f3be7c'><b>{}</b></span>"
+      }
+    }
+  },
+
+  // ── Right: system ─────────────────────────────────────────
+  // Click CPU or memory to open btop
+  "cpu": {
+    "format": "󰍛 {usage}%",
+    "interval": 3,
+    "on-click": "kitty --class btop -e btop"
+  },
+  "memory": {
+    "format": "󰘚 {percentage}%",
+    "interval": 5,
+    "tooltip-format": "{used:0.1f} / {total:0.1f} GiB used",
+    "on-click": "kitty --class btop -e btop"
+  },
+  "disk": {
+    "format": "󰋊 {percentage_used}%",
+    "path": "/",
+    "interval": 60,
+    "tooltip-format": "{used} used of {total} on {path}"
+  },
+
+  // ── Right: controls ───────────────────────────────────────
+  // Scroll to change brightness
+  "backlight": {
+    "device": "intel_backlight",
+    "format": "{icon} {percent}%",
+    "format-icons": ["󰃞", "󰃟", "󰃠"],
+    "on-scroll-up": "brightnessctl set +5%",
+    "on-scroll-down": "brightnessctl set 5%-"
+  },
+  // Scroll: volume. Click: sound settings. Right click: mute.
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": "󰝟 muted",
+    "format-icons": { "default": ["󰕿", "󰖀", "󰕾"], "headphone": "󰋋" },
+    "scroll-step": 5,
+    "on-click": "pavucontrol",
+    "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle"
+  },
+  // Click: pick a Wi-Fi network. Right click: advanced settings.
+  "network": {
+    "format-wifi": "󰖩 {essid}",
+    "format-ethernet": "󰈀 wired",
+    "format-disconnected": "󰖪 offline",
+    "format-disabled": "󰖪 off",
+    "tooltip-format-wifi": "{essid} · {signalStrength}% · {ipaddr}",
+    "tooltip-format-ethernet": "{ifname} · {ipaddr}",
+    "max-length": 24,
+    "on-click": "~/.config/sway/scripts/wifi-menu.sh",
+    "on-click-right": "nm-connection-editor"
+  },
+  // Click: Bluetooth manager. Hidden when there is no adapter.
+  "bluetooth": {
+    "format": "󰂯",
+    "format-off": "󰂲",
+    "format-disabled": "󰂲",
+    "format-connected": "󰂱 {device_alias}",
+    "format-no-controller": "",
+    "tooltip-format-connected": "{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}",
+    "on-click": "blueman-manager"
+  },
+
+  // ── Right: batteries (this laptop has two) ────────────────
+  // Yellow under 30%, red under 15%, green while charging.
+  "battery#bat0": {
+    "bat": "BAT0",
+    "states": { "warning": 30, "critical": 15 },
+    "format": "{icon} {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
+    "format-plugged": "󰚥 {capacity}%",
+    "format-icons": ["󰁺", "󰁼", "󰁾", "󰂀", "󰁹"],
+    "tooltip-format": "BAT0: {timeTo}"
+  },
+  "battery#bat1": {
+    "bat": "BAT1",
+    "states": { "warning": 30, "critical": 15 },
+    "format": "{icon} {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
+    "format-plugged": "󰚥 {capacity}%",
+    "format-icons": ["󰁺", "󰁼", "󰁾", "󰂀", "󰁹"],
+    "tooltip-format": "BAT1: {timeTo}"
+  },
+
+  // ── Right: keyboard layout ────────────────────────────────
+  // Shows LATAM or US. Click to switch (same as Win+Alt+Space).
+  "sway/language": {
+    "format": "󰌌 {short}",
+    "format-es": "󰌌 LATAM",
+    "format-en": "󰌌 US",
+    "tooltip-format": "{long}",
+    "on-click": "swaymsg input type:keyboard xkb_switch_layout next"
+  },
+
+  // ── Right: tray and notifications ─────────────────────────
+  // Unlike Sway's own bar, Waybar's tray opens app menus.
+  "tray": {
+    "icon-size": 16,
+    "spacing": 8
+  },
+  // Click: control center. Right click: do not disturb.
+  "custom/notification": {
+    "tooltip": true,
+    "format": "{icon}",
+    "format-icons": {
+      "notification": "󱅫",
+      "none": "󰂜",
+      "dnd-notification": "󰂠",
+      "dnd-none": "󰪓",
+      "inhibited-notification": "󰂛",
+      "inhibited-none": "󰪑",
+      "dnd-inhibited-notification": "󰂛",
+      "dnd-inhibited-none": "󰪑"
+    },
+    "return-type": "json",
+    "exec-if": "which swaync-client",
+    "exec": "swaync-client -swb",
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+    "escape": true
+  }
+}

@@ -1,0 +1,56 @@
+/* wofi — Vague theme
+   bg #141415  fg #cdcdcd  line #252530  comment #606079
+   accent #aeaed1  current #f3be7c */
+
+window {
+    background-color: #141415;
+    border: 1px solid #878787;
+    border-radius: 8px;
+    font-family: "FiraCode Nerd Font Propo";
+    font-weight: 600;
+    font-size: 14px;
+}
+
+#input {
+    margin: 10px;
+    padding: 6px 10px;
+    border: 1px solid #252530;
+    border-radius: 6px;
+    color: #cdcdcd;
+    background-color: #1c1c24;
+}
+
+#input:focus {
+    border-color: #aeaed1;
+}
+
+#outer-box {
+    margin: 0px 10px 10px 10px;
+    background-color: #141415;
+}
+
+#scroll {
+    margin: 5px 0px;
+}
+
+#entry {
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+#entry #text {
+    color: #cdcdcd;
+}
+
+#entry:selected {
+    background-color: #252530;
+}
+
+#entry:selected #text {
+    color: #f3be7c;
+}
+
+/* App icons */
+#img {
+    margin-right: 10px;
+}

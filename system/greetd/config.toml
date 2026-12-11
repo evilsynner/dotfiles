@@ -1,0 +1,16 @@
+# ============================================================
+# greetd login screen with tuigreet, in Vague-like colours.
+# NOT a stow package: this file belongs in /etc/greetd/.
+# Install steps are in ../README-system.md
+#
+# Runs on VT 7, so the normal console logins on Ctrl+Alt+F1..F6
+# keep working as a fallback if anything goes wrong.
+# In the greeter: F3 pick a session, F12 power menu.
+# ============================================================
+
+[terminal]
+vt = 7
+
+[default_session]
+user = "_greeter"
+command = "tuigreet --time --time-format '%a %d %b  %H:%M' --remember --asterisks --greeting 'Welcome back' --window-padding 2 --container-padding 2 --theme 'border=darkgray;text=gray;prompt=lightblue;time=yellow;action=darkgray;button=yellow;container=black;input=white' --cmd 'dbus-run-session sway'"

@@ -1,0 +1,35 @@
+# ============================================================
+# Sway (SwayOS + SwayFX) — entry point only.
+# Variables live here; everything else is in config.d/,
+# loaded in name order:
+#   10-input.conf       keyboard, touchpad
+#   20-navigation.conf  Vim-style focus / move / resize / splits
+#   30-workspaces.conf  workspaces + sov overview
+#   40-apps.conf        launchers, screenshots, lock, session
+#   50-media.conf       volume, brightness, music keys
+#   60-look.conf        colours, gaps, SwayFX effects, wallpaper
+#   70-rules.conf       floating windows etc.
+#   80-bar.conf         status bar
+#   90-autostart.conf   programs started with Sway
+# To add something, drop a new numbered file in config.d/.
+# Reload with Win+Shift+c.
+# ============================================================
+
+set $mod Mod4
+
+# Vim directions — used by every navigation binding
+set $left  h
+set $down  j
+set $up    k
+set $right l
+
+set $terminal kitty
+set $browser  firefox-wayland
+# Win+d: apps with icons. Win+Space: run any command
+set $apps     wofi --show drun
+set $menu     wofi --show run | xargs swaymsg exec --
+set $lock     ~/.config/sway/scripts/lock.sh
+
+set $scripts  ~/.config/sway/scripts
+
+include ~/.config/sway/config.d/*.conf
