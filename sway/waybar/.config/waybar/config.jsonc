@@ -88,7 +88,7 @@
     "format": "{icon} {percent}%",
     "format-icons": ["󰃞", "󰃟", "󰃠"],
     "on-scroll-up": "brightnessctl set +5%",
-    "on-scroll-down": "brightnessctl set 5%-"
+    "on-scroll-down": "brightnessctl --min-value=5% set 5%-"
   },
   // Scroll: volume. Click: sound settings. Right click: mute.
   "pulseaudio": {
@@ -96,6 +96,7 @@
     "format-muted": "󰝟 muted",
     "format-icons": { "default": ["󰕿", "󰖀", "󰕾"], "headphone": "󰋋" },
     "scroll-step": 5,
+    "max-volume": 100,
     "on-click": "pavucontrol",
     "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle"
   },

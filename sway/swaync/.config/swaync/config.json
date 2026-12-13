@@ -108,7 +108,7 @@
       "cmd_getter": "brightnessctl -m | cut -d, -f4 | tr -d %",
       "min": 0,
       "max": 100,
-      "min_limit": 1,
+      "min_limit": 5,
       "max_limit": 100
     }
   }
