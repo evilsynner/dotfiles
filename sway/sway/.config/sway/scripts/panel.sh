@@ -27,7 +27,7 @@ power() {
 }
 
 case "$1" in
-    wifi)         close_panel; "$scripts/wifi-menu.sh" ;;
+    wifi)         close_panel; setsid -f nm-connection-editor >/dev/null 2>&1 ;;
     bluetooth)    close_panel; swaymsg exec blueman-manager ;;
     sound)        close_panel; swaymsg exec pavucontrol ;;
     display)      close_panel; swaymsg exec wdisplays ;;

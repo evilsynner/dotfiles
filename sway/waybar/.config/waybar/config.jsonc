@@ -16,7 +16,7 @@
   "modules-center": ["clock"],
   "modules-right": [
     "cpu", "memory", "disk",
-    "backlight", "pulseaudio", "network", "bluetooth",
+    "backlight", "pulseaudio", "bluetooth",
     "battery#bat0", "battery#bat1",
     "sway/language", "tray", "custom/notification"
   ],
@@ -99,18 +99,6 @@
     "max-volume": 100,
     "on-click": "pavucontrol",
     "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle"
-  },
-  // Click: pick a Wi-Fi network. Right click: advanced settings.
-  "network": {
-    "format-wifi": "󰖩 {essid}",
-    "format-ethernet": "󰈀 wired",
-    "format-disconnected": "󰖪 offline",
-    "format-disabled": "󰖪 off",
-    "tooltip-format-wifi": "{essid} · {signalStrength}% · {ipaddr}",
-    "tooltip-format-ethernet": "{ifname} · {ipaddr}",
-    "max-length": 24,
-    "on-click": "~/.config/sway/scripts/wifi-menu.sh",
-    "on-click-right": "nm-connection-editor"
   },
   // Click: Bluetooth manager. Hidden when there is no adapter.
   "bluetooth": {
