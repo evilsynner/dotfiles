@@ -60,19 +60,25 @@
   "cpu": {
     "format": "󰍛 {usage}%",
     "interval": 3,
-    "on-click": "kitty --class btop -e btop"
+    "on-click": "kitty --class btop -e btop",
+    "max-length": 5,
+    "min-length": 5
   },
   "memory": {
     "format": "󰘚 {percentage}%",
     "interval": 5,
     "tooltip-format": "{used:0.1f} / {total:0.1f} GiB used",
-    "on-click": "kitty --class btop -e btop"
+    "on-click": "kitty --class btop -e btop",
+    "max-length": 5,
+    "min-length": 5
   },
   "disk": {
     "format": "󰋊 {percentage_used}%",
     "path": "/",
     "interval": 60,
-    "tooltip-format": "{used} used of {total} on {path}"
+    "tooltip-format": "{used} used of {total} on {path}",
+    "max-length": 5,
+    "min-length": 5
   },
 
   // ── Right: controls ───────────────────────────────────────
