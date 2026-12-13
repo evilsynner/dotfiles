@@ -184,3 +184,7 @@ tooltip label {
 #custom-notification:hover {
   background: #252530;
 }
+
+.modules-center {
+  margin-right: 20px;
+}

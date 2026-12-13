@@ -5,7 +5,7 @@
 // ============================================================
 {
   "layer": "top",
-  "position": "bottom",
+  "position": "top",
   "height": 32,
   "margin-left": 6,
   "margin-right": 6,
