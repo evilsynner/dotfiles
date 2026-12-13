@@ -1,0 +1,190 @@
+/* ============================================================
+   Waybar — Vague theme
+   Each module is a rounded "pill" floating over the wallpaper.
+   Palette: bg #141415  bg2 #1c1c24  line #252530  visual #333738
+            fg #cdcdcd  comment #606079  border #878787
+            accent #aeaed1  current #f3be7c  error #d8647e  ok #7fa563
+   ============================================================ */
+
+* {
+  font-family: "FiraCode Nerd Font Propo", "Fira Code", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 0;
+  border: none;
+  border-radius: 0;
+}
+
+window#waybar {
+  background: transparent;
+  color: #cdcdcd;
+}
+
+tooltip {
+  background: #141415;
+  border: 1px solid #878787;
+  border-radius: 8px;
+}
+
+tooltip label {
+  color: #cdcdcd;
+}
+
+/* ── Shared pill look ──────────────────────────────────────── */
+#workspaces,
+#mode,
+#submap,
+#scratchpad,
+#clock,
+#cpu,
+#memory,
+#disk,
+#backlight,
+#pulseaudio,
+#network,
+#bluetooth,
+#battery,
+#language,
+#tray,
+#custom-notification {
+  background: rgba(20, 20, 21, 0.92);
+  border: 1px solid #252530;
+  border-radius: 10px;
+  padding: 0 12px;
+  margin: 3px 0;
+}
+
+/* ── Workspaces ────────────────────────────────────────────── */
+#workspaces {
+  padding: 0 4px;
+}
+
+#workspaces button {
+  color: #606079;
+  background: transparent;
+  padding: 0 8px;
+  margin: 3px 1px;
+  border-radius: 7px;
+}
+
+#workspaces button:hover {
+  background: #252530;
+  color: #cdcdcd;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+/* Current workspace: yellow, like the current tmux window
+   (.focused on Sway, .active on Hyprland) */
+#workspaces button.focused,
+#workspaces button.active {
+  background: #f3be7c;
+  color: #141415;
+}
+
+#workspaces button.urgent {
+  background: #d8647e;
+  color: #141415;
+}
+
+/* Resize mode and hidden windows stand out in lavender */
+#mode,
+#submap,
+#scratchpad {
+  background: #aeaed1;
+  color: #141415;
+  border-color: #aeaed1;
+}
+
+/* ── Clock ─────────────────────────────────────────────────── */
+#clock {
+  color: #cdcdcd;
+  padding: 0 16px;
+}
+
+/* ── System and controls ───────────────────────────────────── */
+#cpu,
+#memory,
+#disk {
+  color: #878787;
+}
+
+#backlight,
+#pulseaudio,
+#network,
+#bluetooth {
+  color: #cdcdcd;
+}
+
+#pulseaudio.muted,
+#network.disconnected,
+#network.disabled,
+#bluetooth.off,
+#bluetooth.disabled {
+  color: #606079;
+}
+
+#bluetooth.connected {
+  color: #aeaed1;
+}
+
+/* Keyboard layout */
+#language {
+  color: #aeaed1;
+}
+
+/* ── Batteries ─────────────────────────────────────────────── */
+#battery {
+  color: #cdcdcd;
+}
+
+#battery.charging,
+#battery.plugged {
+  color: #7fa563;
+}
+
+#battery.warning:not(.charging) {
+  color: #f3be7c;
+}
+
+#battery.critical:not(.charging) {
+  color: #141415;
+  background: #d8647e;
+  border-color: #d8647e;
+}
+
+/* ── Tray and notifications ────────────────────────────────── */
+#tray {
+  padding: 0 10px;
+}
+
+/* No pill at all when no app is in the tray */
+#tray.empty {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+#tray > .needs-attention {
+  background: #d8647e;
+  border-radius: 6px;
+}
+
+#custom-notification {
+  color: #aeaed1;
+  font-size: 15px;
+}
+
+/* Hover feedback on everything clickable */
+#clock:hover,
+#cpu:hover,
+#memory:hover,
+#backlight:hover,
+#pulseaudio:hover,
+#network:hover,
+#bluetooth:hover,
+#language:hover,
+#custom-notification:hover {
+  background: #252530;
+}

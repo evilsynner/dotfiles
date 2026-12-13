@@ -1,0 +1,18 @@
+# wofi launcher — Win+d: apps with icons, Win+Space: commands
+width=965
+height=540
+mode=run
+insensitive=true
+
+# Icons (used by Win+d, the app launcher)
+allow_images=true
+image_size=28
+# Hide the "Generic name" text next to each app
+drun-display_generic=false
+
+# Vim-style: Ctrl-j / Ctrl-k move, Ctrl-l opens, Esc closes.
+# Arrows and Enter keep working.
+key_down=Control_L-j
+key_up=Control_L-k
+key_submit=Control_L-l
+key_exit=Escape
