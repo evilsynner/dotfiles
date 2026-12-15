@@ -1,5 +1,5 @@
 # swaylock — Vague theme (colours are RRGGBB[AA], no #)
-image=~/.config/sway/hellenic.jpg
+image=~/.config/sway/argos_filled.png
 scaling=fill
 indicator-radius=90
 indicator-thickness=8
