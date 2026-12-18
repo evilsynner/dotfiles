@@ -1,0 +1,34 @@
+# ==========================================
+# Must-Have Bash Shell Options & Settings
+# ==========================================
+
+# --- 1. Navigation & Typo Forgiveness ---
+shopt -s autocd          # Type a directory name alone to cd into it
+shopt -s cdspell         # Fix minor spelling errors in `cd` paths
+shopt -s dirspell        # Fix minor spelling errors during tab completion
+shopt -s globstar        # Enable `**` to match files/directories recursively
+shopt -s extglob         # Allow extended pattern matching (e.g., `rm !(keep.txt)`)
+
+# --- 2. Smarter Command History ---
+shopt -s histappend      # Append to history file rather than overwriting it
+shopt -s cmdhist         # Save multi-line commands as a single history entry
+export HISTCONTROL=ignoreboth:erasedups  # Ignore duplicates & leading spaces
+export HISTSIZE=50000    # Number of commands to remember in memory
+export HISTFILESIZE=100000 # Max lines in the history file
+export HISTTIMEFORMAT="%F %T " # Add YYYY-MM-DD HH:MM:SS timestamps
+
+# --- 3. Terminal & Display Fixes ---
+shopt -s checkwinsize    # Update LINES and COLUMNS after each command
+stty -ixon               # Disable Ctrl+S / Ctrl+Q flow control freeze
+
+# --- 4. Case-Insensitive Tab Completion ---
+bind 'set completion-ignore-case on'    # Case-insensitive tab completion
+bind 'set completion-map-case on'       # Treat hyphens and underscores equally
+bind 'set show-all-if-ambiguous on'     # Show ambiguous matches on single Tab
+
+# Allow Readline to override the terminal's default Ctrl+W behavior
+bind 'set bind-tty-special-chars off'
+
+# Bind Ctrl+W to stop at punctuation/quotes instead of only whitespace
+bind '"\C-w": backward-kill-word'
+
